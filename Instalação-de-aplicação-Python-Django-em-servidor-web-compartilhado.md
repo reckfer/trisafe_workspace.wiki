@@ -193,3 +193,12 @@ Advanced Support Analyst II
 ## 3.1 Criação das tabelas no banco de dados
 `cd ~/public_html/app.trisafe.com.br/mydjango`<br/>
 `python manage.py migrate`
+
+Importante: se ocorrer erro de codificação de caracteres, semelhante a "_unicodeencodeerror: 'ascii' codec can't encode character '\u2026' in position 36: ordinal not in range(128)_", devem ser editados os arquivos com erro, conforme segue:
+
+Ir até a linha onde ocorreu o erro e apagar os caracteres inválidos no seguinte arquivo:
+
+`vi /home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/core/management/base.py`
+
+Ir até a linha onde ocorreu o erro e adicionar _.encode()_ após a variavel de parâmetro:
+/home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/contrib/auth/management/commands/createsuperuser.py
