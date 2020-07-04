@@ -25,92 +25,92 @@ Obs.: As configurações a seguir são para o subdomínio **app.trisafe.com.br**
  Os procedimentos a seguir foram copiados da comunidade do Hostgator. Caminho de acesso: www.hostgator.com.br -> rolar ao final da página -> Lab -> Frameworks-back-end -> Deploy-do-Django-2-2-em-Ambiente-Compartilhado.
  URL: https://lab.hostgator.com.br/hc/pt-br/community/posts/360043842074-Deploy-do-Django-2-2-em-Ambiente-Compartilhado-
  
- Neste breve tutorial tentarei detalhar de forma simples os procedimentos necessários para instalação e execução do Django 2.2 em nosso ambiente compartilhado.
+Neste breve tutorial tentarei detalhar de forma simples os procedimentos necessários para instalação e execução do Django 2.2 em nosso ambiente compartilhado.
 
  Inicialmente, para realizar a instalação você precisa ter acesso SSH habilitado em sua conta, caso ainda não tenha contate nosso suporte via chat e solicite a habilitação deste acesso em sua conta.
 
  Presumindo que já liberou o acesso a sua conta, acesse-a via SSH e execute os procedimentos abaixo.
 
- Ativando o Python na versão 3.5
+**Ativando o Python na versão 3.5**
  Execute a linha de comando abaixo para ativar a versão 3.5 para instalação do Virtualenv.
 
- python_enable_3.5
+ `python_enable_3.5`
 
  Execute o comando abaixo para checar a versão ativada.
 
- python -V
+ `python -V`
  Caso tudo tenha corrido bem, você verá algo como:
- Python 3.5.1
+` Python 3.5.1`
  
- Instalando o Virtualenv
+**Instalando o _Virtualenv_**
 
- Agora iremos baixar o pacote mais recente do virtualenv e instala-lo para que possamos iniciar a instalação dos módulos necessários para execução do Django neste ambiente.
+ Agora iremos baixar o pacote mais recente do _virtualenv_ e instalá-lo para que possamos iniciar a instalação dos módulos necessários para execução do Django neste ambiente.
 
  Baixe o pacote executando o comando abaixo:
 
- curl --location --output virtualenv.tar.gz https://github.com/pypa/virtualenv/tarball/16.7.9
+ `curl --location --output virtualenv.tar.gz https://github.com/pypa/virtualenv/tarball/16.7.9`
 
  Descompacte o pacote executando o comando abaixo:
 
- tar -xvzf virtualenv.tar.gz
+ `tar -xvzf virtualenv.tar.gz`
 
  Execute o comando abaixo para criar o virtualenv em .venv
 
- python pypa-virtualenv-34c62ba/virtualenv.py .venv
+ `python pypa-virtualenv-34c62ba/virtualenv.py .venv`
 
  Ativando o virtualenv
  Execute o comando abaixo para ativar o virtualenv
 
- source .venv/bin/activate
+ `source .venv/bin/activate`
 
  Ao executar o comando acima o "(.venv)" em seu terminal indicará que o virtualenv está ativado.
 
  Instalando os módulos necessários para a execução do Django
  Iremos instalar todos os modulos via pip, execute os comandos abaixo um a um.
 
- pip install django==2.2a1
- pip install django-wsgi
- pip install flup
+ `pip install django==2.2a1`
+ `pip install django-wsgi`
+ `pip install flup`
 
  Você pode checar se tudo foi instalado corretamente com o comando abaixo:
 
- pip freeze
+ `pip freeze`
  
  A saída será algo como,
 
- Django==2.2a1
- django-wsgi==1.0b1
- flup==1.0.3
- pytz==2020.1
- six==1.10.0
- sqlparse==0.3.1
- WebOb==1.8.6
+ Django==2.2a1<br/>
+ django-wsgi==1.0b1<br/>
+ flup==1.0.3<br/>
+ pytz==2020.1<br/>
+ six==1.10.0<br/>
+ sqlparse==0.3.1<br/>
+ WebOb==1.8.6<br/>
 
  Criando nosso projeto Django
  Execute o comando abaixo para criar seu primeiro projeto
 
- django-admin startproject mydjango
+ `django-admin startproject mydjango`
 
- Crie o arquivo .htaccess com as configurações do Handler FCGI e com o redirecionamento para o arquivo index.fcgi no diretório raiz de sua aplicação, com o seguinte conteúdo:
+ Crie o arquivo _.htaccess_ com as configurações do Handler FCGI e com o redirecionamento para o arquivo _index.fcgi_ no diretório raiz de sua aplicação, com o seguinte conteúdo:
 
-AddHandler fcgid-script .fcgi
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^(.*)$ index.fcgi/$1 [QSA,L]
+`AddHandler fcgid-script .fcgi`
+`RewriteEngine On`
+`RewriteCond %{REQUEST_FILENAME} !-f`
+`RewriteRule ^(.*)$ index.fcgi/ [QSA,L]`
 
- Agora crie o arquivo index.fcgi com o seguinte conteúdo:
+ Agora crie o arquivo _index.fcgi_ com o seguinte conteúdo:
 
-#!/usr/bin/scl enable rh-python35 -- /home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/.venv/bin/python
+`#!/usr/bin/scl enable rh-python35 -- /home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/.venv/bin/python`
 
-import os, sys
+`import os, sys`
 
-from flup.server.fcgi import WSGIServer
-from django.core.wsgi import get_wsgi_application
+`from flup.server.fcgi import WSGIServer`
+`from django.core.wsgi import get_wsgi_application`
 
-sys.path.insert(0, "/home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/mydjango")
-os.environ['DJANGO_SETTINGS_MODULE'] = "mydjango.settings"
+`sys.path.insert(0, "/home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/mydjango")`
+`os.environ['DJANGO_SETTINGS_MODULE'] = "mydjango.settings"`
 
-WSGIServer(get_wsgi_application()).run()
+`WSGIServer(get_wsgi_application()).run()`
  
  Execute o comando abaixo para substituir os valores de "CONTA" para sua conta correta e já setar a permissão de execução para o arquivo.
 
