@@ -136,22 +136,49 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
 
 # 3. Configuração do banco de dados MySQL
 
-A instalação do Python/Django, detalhada no item 2, não contempla as bibliotecas Python para conexão com o banco de dados MySQL. As permissões do usuário fornecido pela Hostgator também não permitem instalar essas bibliotecas. Dessa forma, é necessário solicitar ao suporte, via chamado (não via chat), a instalação do _mysqlclient_ e suas dependências. A seguir está um exemplo de solicitação via chamado.
+A instalação do Python/Django, detalhada no item 2, não contempla as bibliotecas Python para conexão com o banco de dados MySQL. As permissões do usuário fornecido pela Hostgator também não permitem instalar essas bibliotecas. Dessa forma, é necessário solicitar ao suporte, via chamado (não via chat), a instalação do _mysqlclient_ e suas dependências.
 
+A seguir está um exemplo de solicitação via chamado.
+
+***
 Prezados,
 
 Após realizar a instalação do Python/Django, não foi possível prosseguir com a configuração das tabelas da aplicação no banco de dados MySql.
 
 Devido às permissões do usuário da minha conta, não foi possível instalar a biblioteca do Python "mysqlclient", necessária para acessar o banco de dados MySql e criar as tabelas da aplicação.
 
-Por isso, solicito a instalação da biblioteca "mysqlclient", conforme os seguintes requisitos:
-1. Versão do Python: 3.5.1. (comando python_enable_3.5).
-2. Pasta da instalação: "CONTA/public_html/app.trisafe.com.br".
+Por isso, solicito a instalação da biblioteca "mysqlclient", conforme os seguintes requisitos:<br/>
+1. Versão do Python: 3.5.1. (comando python_enable_3.5).<br/>
+2. Pasta da instalação: "CONTA/public_html/app.trisafe.com.br".<br/>
 
-De acordo com a documentação do site oficial, https://pypi.org/project/mysqlclient/, são necessários os seguintes passos para instalar o mysqlclient:
-3. sudo yum install python-devel - (instala o gcc e outras dependências).
-4. sudo yum install mysql-devel - (instala dependências).
-5. pip install mysqlclient - (deve ser executado com o venv ativo, para instalar o mysqlclient).
+De acordo com a documentação do site oficial, _https://pypi.org/project/mysqlclient/_, são necessários os seguintes passos para instalar o mysqlclient:<br/>
+3. sudo yum install python-devel - (instala o gcc e outras dependências).<br/>
+4. sudo yum install mysql-devel - (instala dependências).<br/>
+5. pip install mysqlclient - (deve ser executado com o venv ativo, para instalar o mysqlclient).<br/>
 
 No aguardo.
 Desde já, agradeço.
+***
+
+A seguir está um exemplo da resposta.
+
+***
+Olá boa tarde!
+
+Por gentileza, faça um novo teste
+
+(.venv) meula243@meular.poa.br [/home/meula243/public_html/app.trisafe.com.br]# pip freeze<br/>
+Django==2.2a1<br/>
+django-wsgi==1.0b1<br/>
+flup==1.0.3<br/>
+mysqlclient==1.4.6<br/>
+pytz==2020.1<br/>
+six==1.10.0<br/>
+sqlparse==0.3.1<br/>
+WebOb==1.8.6<br/>
+
+Conte conosco.
+
+ - HostGator
+Advanced Support Analyst II
+***
