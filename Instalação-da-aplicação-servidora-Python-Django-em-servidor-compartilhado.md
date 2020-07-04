@@ -148,13 +148,13 @@ Após realizar a instalação do Python/Django, não foi possível prosseguir co
 Devido às permissões do usuário da minha conta, não foi possível instalar a biblioteca do Python "mysqlclient", necessária para acessar o banco de dados MySql e criar as tabelas da aplicação.
 
 Por isso, solicito a instalação da biblioteca "mysqlclient", conforme os seguintes requisitos:<br/>
-1. Versão do Python: 3.5.1. (comando python_enable_3.5).<br/>
+1. Versão do Python: 3.5.1. (comando `python_enable_3.5`).<br/>
 2. Pasta da instalação: "CONTA/public_html/app.trisafe.com.br".<br/>
 
 De acordo com a documentação do site oficial, _https://pypi.org/project/mysqlclient/_, são necessários os seguintes passos para instalar o mysqlclient:<br/>
-3. sudo yum install python-devel - (instala o gcc e outras dependências).<br/>
-4. sudo yum install mysql-devel - (instala dependências).<br/>
-5. pip install mysqlclient - (deve ser executado com o venv ativo, para instalar o mysqlclient).<br/>
+3. `sudo yum install python-devel` - (instala o gcc e outras dependências).<br/>
+4. `sudo yum install mysql-devel` - (instala dependências).<br/>
+5. `pip install mysqlclient` - (deve ser executado com o venv ativo, para instalar o mysqlclient).<br/>
 
 No aguardo.
 Desde já, agradeço.
@@ -179,6 +179,6 @@ WebOb==1.8.6<br/>
 
 Conte conosco.
 
- - HostGator
+HostGator<br/>
 Advanced Support Analyst II
 ***
