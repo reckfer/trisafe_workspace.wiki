@@ -186,5 +186,5 @@ Advanced Support Analyst II
 ***
 
 ## 3.1 Criação das tabelas no banco de dados
-`cd ~/public_html/app.trisafe.com.br/mydjango`
+`cd ~/public_html/app.trisafe.com.br/mydjango`<br/>
 `python manage.py migrate`
