@@ -68,9 +68,9 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
  Instalando os módulos necessários para a execução do Django
  Iremos instalar todos os modulos via pip, execute os comandos abaixo um a um.
 
- `pip install django==2.2a1`
- `pip install django-wsgi`
- `pip install flup`
+ `pip install django==2.2a1`<br/>
+ `pip install django-wsgi`<br/>
+ `pip install flup`<br/>
 
  Você pode checar se tudo foi instalado corretamente com o comando abaixo:
 
@@ -93,21 +93,21 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
 
  Crie o arquivo _.htaccess_ com as configurações do Handler FCGI e com o redirecionamento para o arquivo _index.fcgi_ no diretório raiz de sua aplicação, com o seguinte conteúdo:
 
-`AddHandler fcgid-script .fcgi`
-`RewriteEngine On`
-`RewriteCond %{REQUEST_FILENAME} !-f`
+`AddHandler fcgid-script .fcgi`<br/>
+`RewriteEngine On`<br/>
+`RewriteCond %{REQUEST_FILENAME} !-f`<br/>
 `RewriteRule ^(.*)$ index.fcgi/ [QSA,L]`
 
  Agora crie o arquivo _index.fcgi_ com o seguinte conteúdo:
 
-`#!/usr/bin/scl enable rh-python35 -- /home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/.venv/bin/python`
+`#!/usr/bin/scl enable rh-python35 -- /home/CONTA/public_html/app.trisafe.com.br/.venv/bin/python`
 
 `import os, sys`
 
-`from flup.server.fcgi import WSGIServer`
+`from flup.server.fcgi import WSGIServer`<br/>
 `from django.core.wsgi import get_wsgi_application`
 
-`sys.path.insert(0, "/home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/mydjango")`
+`sys.path.insert(0, "/home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/mydjango")`<br/>
 `os.environ['DJANGO_SETTINGS_MODULE'] = "mydjango.settings"`
 
 `WSGIServer(get_wsgi_application()).run()`
@@ -118,12 +118,13 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
 
  Configure o domínio na diretiva ALLOWED_HOSTS presente no arquivo settings.py do Django editando o arquivo mydjango/mydjango/settings.py da seguinte forma:
 
- ALLOWED_HOSTS = ['seudominio.com.br']
+ ALLOWED_HOSTS = ['localhost', 'app.trisafe.com.br']
 
  Testando sua aplicação
  Com o ambiente configurado e o deploy finalizado corretamente, será possível verificar a execução do arquivo index executando o comando abaixo:
 
- ./index.fcgi
+ `./index.fcgi`
+
  O comando acima deverá retornar na tela do seu terminal o código de uma página HTML do Django
 
  Com o retorno do código, acesse o local onde configurou o ambiente Django e verifique o acesso:
