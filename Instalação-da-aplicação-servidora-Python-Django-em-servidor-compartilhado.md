@@ -11,9 +11,9 @@ Seguem as instruções para instalação da aplicação servidora Python/Django 
 Obs.: As configurações a seguir são para o subdomínio **app.trisafe.com.br**, e servem como exemplo para configurar qualquer domínio ou subdomínio.
 
 ## 1. Configurações no CPanel
- 1.1. Acessar o link configuração de domínio ou subdomínio (acesso a subdomínios pode estar na área direita da página).
- 1.2. Para a criação de um subdomínio, informar o **nome_subdominio**.dominio.com.br. Exemplo: **app**.trisafe.com.br.
- 1.3. A pasta raiz deve ser "public_html/pasta_da_aplicacao". Exemplo: _public_html/app.trisafe.com.br_. A pasta correspondente é criada automaticamente, se não existir, e o DNS é configurado após adicionar um subdomínio, de forma automática.
+1.1 Acessar o link configuração de domínio ou subdomínio (acesso a subdomínios pode estar na área direita da página).
+1.2 Para a criação de um subdomínio, informar o **nome_subdominio**.dominio.com.br. Exemplo: **app**.trisafe.com.br.
+1.3 A pasta raiz deve ser "public_html/pasta_da_aplicacao". Exemplo: _public_html/app.trisafe.com.br_. A pasta correspondente é criada automaticamente, se não existir, e o DNS é configurado após adicionar um subdomínio, de forma automática.
 
 ## 2. Configurações no putty/ssh
 ###  2.1 Acessar a pasta _public_html/app.trisafe.com.br_.
