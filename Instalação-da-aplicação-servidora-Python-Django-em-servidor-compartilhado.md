@@ -1,7 +1,132 @@
 Seguem as instruções para instalação da aplicação servidora Python/Django em servidor compartilhado da Hostgator.
 
 # Requisitos básicos da instalação
-1. As configurações são feitas via terminal putty/ssh. O acesso via ssh deve ser solicitado ao suporte da hospedagem.
+1. As configurações são feitas com um usuário fornecido pela hospedagem (Hostgator), via cPanel e via terminal putty/ssh. O acesso via ssh deve ser solicitado ao suporte da hospedagem.
 2. Na hostgator o acesso ssh roda dentro de um jailshell, por questões de segurança. Se o Jailshell não estiver habilitado, também deve ser solicitado ao suporte da hospedagem.
-3. Os componentes/arquivos das aplicações devem ser instaladas no diretório "public_html/pasta_da_aplicacao".
-4. No cPanel, a configuração do domínio ou subdomínio deve ter como diretório base a mesma pasta "public_html/pasta_da_aplicacao".
+4. Os componentes/arquivos das aplicações devem ser instaladas no diretório "public_html/pasta_da_aplicacao".
+5. No cPanel, a configuração do domínio ou subdomínio deve ter como diretório base a mesma pasta "public_html/pasta_da_aplicacao".
+
+# Instruções para instalação
+
+Obs.: As configurações a seguir são para o subdomínio **app.trisafe.com.br**, e servem como exemplo para configurar qualquer domínio ou subdomínio.
+
+## 1. Configurações no CPanel
+ 1.1. Acessar o link configuração de domínio ou subdomínio (acesso a subdomínios pode estar na área direita da página).
+ 1.2. Para a criação de um subdomínio, informar o **nome_subdominio**.dominio.com.br. Exemplo: **app**.trisafe.com.br.
+ 1.3. A pasta raiz deve ser "public_html/pasta_da_aplicacao". Exemplo: _public_html/app.trisafe.com.br_. A pasta correspondente é criada automaticamente, se não existir, e o DNS é configurado após adicionar um subdomínio, de forma automática.
+
+## 2. Configurações no putty/ssh
+###  2.1 Acessar a pasta _public_html/app.trisafe.com.br_.
+ 
+ Obs 1.: para configurar o acesso ssh, deve se solicitada configuração ao suporte da hospedagem. Após configurar o cliente putty na sua estação de trabalho.
+ 
+###  2.1. Instalação básica do ambiente python/django:
+ 
+ Os procedimentos a seguir foram copiados da comunidade do Hostgator. Caminho de acesso: www.hostgator.com.br -> rolar ao final da página -> Lab -> Frameworks-back-end -> Deploy-do-Django-2-2-em-Ambiente-Compartilhado.
+ URL: https://lab.hostgator.com.br/hc/pt-br/community/posts/360043842074-Deploy-do-Django-2-2-em-Ambiente-Compartilhado-
+ 
+ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necessários para instalação e execução do Django 2.2 em nosso ambiente compartilhado.
+
+ Inicialmente, para realizar a instalação você precisa ter acesso SSH habilitado em sua conta, caso ainda não tenha contate nosso suporte via chat e solicite a habilitação deste acesso em sua conta.
+
+ Presumindo que já liberou o acesso a sua conta, acesse-a via SSH e execute os procedimentos abaixo.
+
+ Ativando o Python na versão 3.5
+ Execute a linha de comando abaixo para ativar a versão 3.5 para instalação do Virtualenv.
+
+ python_enable_3.5
+
+ Execute o comando abaixo para checar a versão ativada.
+
+ python -V
+ Caso tudo tenha corrido bem, você verá algo como:
+ Python 3.5.1
+ 
+ Instalando o Virtualenv
+
+ Agora iremos baixar o pacote mais recente do virtualenv e instala-lo para que possamos iniciar a instalação dos módulos necessários para execução do Django neste ambiente.
+
+ Baixe o pacote executando o comando abaixo:
+
+ curl --location --output virtualenv.tar.gz https://github.com/pypa/virtualenv/tarball/16.7.9
+
+ Descompacte o pacote executando o comando abaixo:
+
+ tar -xvzf virtualenv.tar.gz
+
+ Execute o comando abaixo para criar o virtualenv em .venv
+
+ python pypa-virtualenv-34c62ba/virtualenv.py .venv
+
+ Ativando o virtualenv
+ Execute o comando abaixo para ativar o virtualenv
+
+ source .venv/bin/activate
+
+ Ao executar o comando acima o "(.venv)" em seu terminal indicará que o virtualenv está ativado.
+
+ Instalando os módulos necessários para a execução do Django
+ Iremos instalar todos os modulos via pip, execute os comandos abaixo um a um.
+
+ pip install django==2.2a1
+ pip install django-wsgi
+ pip install flup
+
+ Você pode checar se tudo foi instalado corretamente com o comando abaixo:
+
+ pip freeze
+ 
+ A saída será algo como,
+
+ Django==2.2a1
+ django-wsgi==1.0b1
+ flup==1.0.3
+ pytz==2020.1
+ six==1.10.0
+ sqlparse==0.3.1
+ WebOb==1.8.6
+
+ Criando nosso projeto Django
+ Execute o comando abaixo para criar seu primeiro projeto
+
+ django-admin startproject mydjango
+
+ Crie o arquivo .htaccess com as configurações do Handler FCGI e com o redirecionamento para o arquivo index.fcgi no diretório raiz de sua aplicação, com o seguinte conteúdo:
+
+AddHandler fcgid-script .fcgi
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.fcgi/$1 [QSA,L]
+
+ Agora crie o arquivo index.fcgi com o seguinte conteúdo:
+
+#!/usr/bin/scl enable rh-python35 -- /home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/.venv/bin/python
+
+import os, sys
+
+from flup.server.fcgi import WSGIServer
+from django.core.wsgi import get_wsgi_application
+
+sys.path.insert(0, "/home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/mydjango")
+os.environ['DJANGO_SETTINGS_MODULE'] = "mydjango.settings"
+
+WSGIServer(get_wsgi_application()).run()
+ 
+ Execute o comando abaixo para substituir os valores de "CONTA" para sua conta correta e já setar a permissão de execução para o arquivo.
+
+ sed -i "s/CONTA/$(whoami)/g" index.fcgi && chmod +x index.fcgi
+
+ Configure o domínio na diretiva ALLOWED_HOSTS presente no arquivo settings.py do Django editando o arquivo mydjango/mydjango/settings.py da seguinte forma:
+
+ ALLOWED_HOSTS = ['seudominio.com.br']
+
+ Testando sua aplicação
+ Com o ambiente configurado e o deploy finalizado corretamente, será possível verificar a execução do arquivo index executando o comando abaixo:
+
+ ./index.fcgi
+ O comando acima deverá retornar na tela do seu terminal o código de uma página HTML do Django
+
+ Com o retorno do código, acesse o local onde configurou o ambiente Django e verifique o acesso:
+
+ Por exemplo, se você o configurou em um subdiretório “site”, dentro do diretório public_html, acesse conforme abaixo:
+ http://seudominio.com.br/index.fcgi
