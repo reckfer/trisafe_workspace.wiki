@@ -22,11 +22,13 @@ Obs.: As configurações a seguir são para o subdomínio **app.trisafe.com.br**
  
 ###  2.1. Instalação básica do ambiente python/django:
  
-O tutorial a seguir foram copiados da comunidade do Hostgator.
+O tutorial a seguir foi copiado da comunidade do Hostgator.
 **Caminho de acesso**: www.hostgator.com.br -> rolar ao final da página -> Lab -> Frameworks-back-end -> Deploy-do-Django-2-2-em-Ambiente-Compartilhado.
 
 **URL**: https://lab.hostgator.com.br/hc/pt-br/community/posts/360043842074-Deploy-do-Django-2-2-em-Ambiente-Compartilhado-
- 
+
+***
+
 Neste breve tutorial tentarei detalhar de forma simples os procedimentos necessários para instalação e execução do Django 2.2 em nosso ambiente compartilhado.
 
  Inicialmente, para realizar a instalação você precisa ter acesso SSH habilitado em sua conta, caso ainda não tenha contate nosso suporte via chat e solicite a habilitação deste acesso em sua conta.
@@ -133,6 +135,9 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
 
  Por exemplo, se você o configurou em um subdiretório “site”, dentro do diretório public_html, acesse conforme abaixo:
  http://seudominio.com.br/index.fcgi
+
+***
+
 
 # 3. Configuração do banco de dados MySQL
 
