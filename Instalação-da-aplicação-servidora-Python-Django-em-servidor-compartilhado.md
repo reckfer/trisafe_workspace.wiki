@@ -160,7 +160,9 @@ No aguardo.
 Desde já, agradeço.
 ***
 
+
 A seguir está um exemplo da resposta.
+
 
 ***
 Olá boa tarde!
@@ -182,3 +184,7 @@ Conte conosco.
 HostGator<br/>
 Advanced Support Analyst II
 ***
+
+## 3.1 Criação das tabelas no banco de dados
+`cd ~/public_html/app.trisafe.com.br/mydjango`
+`python manage.py migrate`
