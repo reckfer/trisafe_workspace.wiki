@@ -201,4 +201,5 @@ Ir até a linha onde ocorreu o erro e apagar os caracteres inválidos no seguint
 `vi /home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/core/management/base.py`
 
 Ir até a linha onde ocorreu o erro e adicionar _.encode()_ após a variavel de parâmetro:
-/home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/contrib/auth/management/commands/createsuperuser.py
+
+`/home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/contrib/auth/management/commands/createsuperuser.py`
