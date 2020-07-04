@@ -22,8 +22,10 @@ Obs.: As configurações a seguir são para o subdomínio **app.trisafe.com.br**
  
 ###  2.1. Instalação básica do ambiente python/django:
  
- Os procedimentos a seguir foram copiados da comunidade do Hostgator. Caminho de acesso: www.hostgator.com.br -> rolar ao final da página -> Lab -> Frameworks-back-end -> Deploy-do-Django-2-2-em-Ambiente-Compartilhado.
- URL: https://lab.hostgator.com.br/hc/pt-br/community/posts/360043842074-Deploy-do-Django-2-2-em-Ambiente-Compartilhado-
+O tutorial a seguir foram copiados da comunidade do Hostgator.
+**Caminho de acesso**: www.hostgator.com.br -> rolar ao final da página -> Lab -> Frameworks-back-end -> Deploy-do-Django-2-2-em-Ambiente-Compartilhado.
+
+**URL**: https://lab.hostgator.com.br/hc/pt-br/community/posts/360043842074-Deploy-do-Django-2-2-em-Ambiente-Compartilhado-
  
 Neste breve tutorial tentarei detalhar de forma simples os procedimentos necessários para instalação e execução do Django 2.2 em nosso ambiente compartilhado.
 
@@ -107,7 +109,7 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
 `from flup.server.fcgi import WSGIServer`<br/>
 `from django.core.wsgi import get_wsgi_application`
 
-`sys.path.insert(0, "/home/CONTA/public_html/<nome_subdominio>.meu_dominio.com.br/mydjango")`<br/>
+`sys.path.insert(0, "/home/CONTA/public_html/app.trisafe.com.br/mydjango")`<br/>
 `os.environ['DJANGO_SETTINGS_MODULE'] = "mydjango.settings"`
 
 `WSGIServer(get_wsgi_application()).run()`
@@ -131,3 +133,25 @@ Neste breve tutorial tentarei detalhar de forma simples os procedimentos necess�
 
  Por exemplo, se você o configurou em um subdiretório “site”, dentro do diretório public_html, acesse conforme abaixo:
  http://seudominio.com.br/index.fcgi
+
+# 3. Configuração do banco de dados MySQL
+
+A instalação do Python/Django, detalhada no item 2, não contempla as bibliotecas Python para conexão com o banco de dados MySQL. As permissões do usuário fornecido pela Hostgator também não permitem instalar essas bibliotecas. Dessa forma, é necessário solicitar ao suporte, via chamado (não via chat), a instalação do _mysqlclient_ e suas dependências. A seguir está um exemplo de solicitação via chamado.
+
+Prezados,
+
+Após realizar a instalação do Python/Django, não foi possível prosseguir com a configuração das tabelas da aplicação no banco de dados MySql.
+
+Devido às permissões do usuário da minha conta, não foi possível instalar a biblioteca do Python "mysqlclient", necessária para acessar o banco de dados MySql e criar as tabelas da aplicação.
+
+Por isso, solicito a instalação da biblioteca "mysqlclient", conforme os seguintes requisitos:
+1. Versão do Python: 3.5.1. (comando python_enable_3.5).
+2. Pasta da instalação: "CONTA/public_html/app.trisafe.com.br".
+
+De acordo com a documentação do site oficial, https://pypi.org/project/mysqlclient/, são necessários os seguintes passos para instalar o mysqlclient:
+3. sudo yum install python-devel - (instala o gcc e outras dependências).
+4. sudo yum install mysql-devel - (instala dependências).
+5. pip install mysqlclient - (deve ser executado com o venv ativo, para instalar o mysqlclient).
+
+No aguardo.
+Desde já, agradeço.
