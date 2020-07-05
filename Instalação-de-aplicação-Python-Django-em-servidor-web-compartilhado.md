@@ -203,3 +203,39 @@ Ir até a linha onde ocorreu o erro e apagar os caracteres inválidos no seguint
 Ir até a linha onde ocorreu o erro e adicionar _.encode()_ após a variavel de parâmetro _message_:
 
 `vi /home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/contrib/auth/management/commands/createsuperuser.py`
+
+# Backup do aplicativo:
+
+## Para fazer o backup
+
+Executar os seguintes comandos.
+
+`python_enable_3.5`<br/>
+`cd ~/public_html/app.trisafe.com.br/`
+
+Copiar as pastas e arquivos comuns da pasta atual para a pasta de backup:
+
+`cp -R * ../app.trisafe.com.br_backup/`
+
+Copiar os links simbólicos, conforme este exemplo:
+
+`cp -d .venv/lib64 ../app.trisafe.com.br_backup/.venv/`
+
+Copiar os diretórios e arquivos ocultos, conforme este exemplo:
+`cp -R .well-known/ ../app.trisafe.com.br_backup/`
+
+Criar o zip:
+`zip --symlinks -r app_trisafe_com_br.zip ../app.trisafe.com.br`
+
+## Para recuperar o backup
+
+Acessar o cPanel -> File Manager
+Abrir a pasta public_html/ e fazer upload do arquivo app_trisafe_com_br_venv_base.zip.
+Após finalizado o upload, fazer o que segue.
+
+Acessar o terminal putty/ssh
+
+Executar os comandos:
+`python_enable_3.5`<br/>
+`cd ~/public_html`<br/>
+`unzip app_trisafe_com_br_venv_base.zip`<br/>
