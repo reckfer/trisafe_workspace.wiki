@@ -204,7 +204,7 @@ Ir até a linha onde ocorreu o erro e adicionar _.encode()_ após a variavel de 
 
 `vi /home2/meula243/public_html/app.trisafe.com.br/.venv/lib/python3.5/site-packages/django/contrib/auth/management/commands/createsuperuser.py`
 
-# Backup do aplicativo:
+# 4. Backup do aplicativo
 
 ## Para fazer o backup
 
