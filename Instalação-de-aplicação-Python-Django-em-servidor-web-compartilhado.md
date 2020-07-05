@@ -18,7 +18,7 @@ Obs.: As configurações a seguir são para o subdomínio **app.trisafe.com.br**
 ## 2. Configurações no putty/ssh
 ###  2.1 Acessar a pasta _public_html/app.trisafe.com.br_.
  
- Obs 1.: para configurar o acesso ssh, deve se solicitada configuração ao suporte da hospedagem. Após configurar o cliente putty na sua estação de trabalho.
+ Obs 1.: para configurar o acesso ssh, deve se solicitada configuração ao suporte da hospedagem. Em seguida, deve ser configurado o cliente putty, na sua estação de trabalho, com as credenciais fornecidas.
  
 ###  2.1. Instalação básica do ambiente python/django:
  
