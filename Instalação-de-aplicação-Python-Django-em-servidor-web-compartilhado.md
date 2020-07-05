@@ -222,9 +222,11 @@ Copiar os links simbólicos, conforme este exemplo:
 `cp -d .venv/lib64 ../app.trisafe.com.br_backup/.venv/`
 
 Copiar os diretórios e arquivos ocultos, conforme este exemplo:
+
 `cp -R .well-known/ ../app.trisafe.com.br_backup/`
 
 Criar o zip:
+
 `zip --symlinks -r app_trisafe_com_br.zip ../app.trisafe.com.br`
 
 ## Para recuperar o backup
@@ -236,6 +238,7 @@ Após finalizado o upload, fazer o que segue.
 Acessar o terminal putty/ssh
 
 Executar os comandos:
+
 `python_enable_3.5`<br/>
 `cd ~/public_html`<br/>
 `unzip app_trisafe_com_br_venv_base.zip`<br/>
